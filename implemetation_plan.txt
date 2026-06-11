@@ -1,0 +1,1165 @@
+# Jogajog Mobile Application — Codex-Ready Implementation Planning Document
+
+## 1. Project Overview
+
+Build the Jogajog mobile application and admin system using the following stack:
+
+* Mobile App: Flutter Mobile
+* Admin Panel: Flutter Web Admin
+* Backend/API: FastAPI with Python
+* Database: PostgreSQL
+* Hosting: DigitalOcean Droplet
+* Web Server: Nginx
+* Backend Runtime: Uvicorn/Gunicorn
+* Process Management: systemd
+* Background Processing: FastAPI Background Tasks and Linux Cron Jobs
+* File Storage: Local Droplet Storage
+* SSL: Let’s Encrypt
+* Push Notification: Firebase Cloud Messaging
+* Authentication: JWT and OTP-based authentication
+* Payment Gateway: SSLCommerz / bKash / Nagad supported gateway, subject to provider approval
+
+Docker must not be used. The system should be designed so that all main software components are free, open-source, or installable directly on the DigitalOcean Droplet.
+
+The active development scope includes:
+
+* Section 1: General Public Area
+* Section 2: User Dashboard Login Area
+* Section 4: Security / Visitor Management Login
+* Section 6: Admin Panel
+* Section 7: Technical & Design Requirements, included within active development
+
+Future scope, not part of this implementation:
+
+* Restaurant Login System
+* NFC Digital Business Card System
+* Optional Future Expansion Features
+
+## 2. Main Development Goal
+
+Create a production-ready MVP with:
+
+1. Flutter mobile app for Android and iOS.
+2. Flutter Web admin panel.
+3. FastAPI backend with REST APIs.
+4. PostgreSQL database.
+5. QR generation, activation, scanning, and analytics.
+6. User dashboard with profile, QR products, notifications, and order tracking.
+7. Visitor/security management module.
+8. Product shop, cart, checkout, and order flow.
+9. Admin panel for managing users, products, orders, QR activation, visitor logs, reports, coupons, banners, and notifications.
+10. Deployment-ready setup for DigitalOcean Droplet without Docker.
+
+## 3. Important Technical Constraints
+
+Codex must follow these constraints:
+
+* Do not use Docker.
+* Do not use paid managed databases.
+* Do not use paid object storage for MVP.
+* Do not use AWS S3 or DigitalOcean Spaces for MVP.
+* Use local file storage on the Droplet for images and uploaded files.
+* Use PostgreSQL installed directly on the Droplet.
+* Use Nginx as reverse proxy.
+* Use systemd for backend process management.
+* Use Let’s Encrypt for SSL.
+* Use FastAPI Background Tasks or Linux Cron Jobs for lightweight background processing.
+* Redis, Celery, RQ, S3, Spaces, and managed services are future scaling options only.
+* Keep the architecture simple, maintainable, and budget-friendly.
+* Use clean modular code with clear separation between mobile app, admin panel, backend, and database.
+
+## 4. Repository Structure
+
+Create a monorepo-style project structure:
+
+```text
+jogajog-platform/
+│
+├── backend/
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── core/
+│   │   │   ├── config.py
+│   │   │   ├── security.py
+│   │   │   ├── database.py
+│   │   │   └── permissions.py
+│   │   │
+│   │   ├── modules/
+│   │   │   ├── auth/
+│   │   │   ├── users/
+│   │   │   ├── products/
+│   │   │   ├── cart/
+│   │   │   ├── orders/
+│   │   │   ├── payments/
+│   │   │   ├── qr/
+│   │   │   ├── notifications/
+│   │   │   ├── visitors/
+│   │   │   ├── admin/
+│   │   │   ├── banners/
+│   │   │   ├── coupons/
+│   │   │   ├── reports/
+│   │   │   └── settings/
+│   │   │
+│   │   ├── shared/
+│   │   │   ├── models.py
+│   │   │   ├── schemas.py
+│   │   │   ├── utils.py
+│   │   │   ├── file_storage.py
+│   │   │   └── responses.py
+│   │   │
+│   │   └── migrations/
+│   │
+│   ├── requirements.txt
+│   ├── alembic.ini
+│   ├── .env.example
+│   └── README.md
+│
+├── mobile_app/
+│   ├── lib/
+│   │   ├── main.dart
+│   │   ├── app/
+│   │   ├── core/
+│   │   ├── features/
+│   │   │   ├── auth/
+│   │   │   ├── home/
+│   │   │   ├── shop/
+│   │   │   ├── cart/
+│   │   │   ├── orders/
+│   │   │   ├── qr_scanner/
+│   │   │   ├── dashboard/
+│   │   │   ├── visitor_security/
+│   │   │   ├── notifications/
+│   │   │   └── profile/
+│   │   └── shared/
+│   │
+│   └── pubspec.yaml
+│
+├── admin_web/
+│   ├── lib/
+│   │   ├── main.dart
+│   │   ├── app/
+│   │   ├── core/
+│   │   ├── features/
+│   │   │   ├── dashboard/
+│   │   │   ├── users/
+│   │   │   ├── products/
+│   │   │   ├── orders/
+│   │   │   ├── qr_management/
+│   │   │   ├── visitor_logs/
+│   │   │   ├── notifications/
+│   │   │   ├── coupons/
+│   │   │   ├── banners/
+│   │   │   ├── reports/
+│   │   │   └── settings/
+│   │   └── shared/
+│   │
+│   └── pubspec.yaml
+│
+├── deployment/
+│   ├── nginx/
+│   │   └── jogajog.conf
+│   ├── systemd/
+│   │   └── jogajog-backend.service
+│   ├── scripts/
+│   │   ├── setup_server.sh
+│   │   ├── deploy_backend.sh
+│   │   ├── deploy_admin_web.sh
+│   │   └── backup_database.sh
+│   └── README.md
+│
+└── README.md
+```
+
+## 5. Backend Architecture
+
+Use FastAPI with modular routing.
+
+Recommended backend modules:
+
+1. Auth Module
+2. User Module
+3. Product Module
+4. Cart Module
+5. Order Module
+6. Payment Module
+7. QR Module
+8. Notification Module
+9. Visitor/Security Module
+10. Admin Module
+11. Coupon Module
+12. Banner Module
+13. Report Module
+14. Settings Module
+
+Use the following backend practices:
+
+* Use Pydantic schemas for request and response validation.
+* Use SQLAlchemy or SQLModel for ORM.
+* Use Alembic for database migrations.
+* Use JWT-based authentication.
+* Use role-based access control.
+* Store uploaded files in a local `/uploads` directory.
+* Keep public file paths controlled through backend-generated URLs.
+* Use pagination for list APIs.
+* Use filtering and search for admin tables.
+* Use soft delete where useful for audit/history.
+
+## 6. User Roles
+
+Create the following user roles:
+
+```text
+PUBLIC_USER
+REGISTERED_USER
+SECURITY_STAFF
+ADMIN
+SUPER_ADMIN
+```
+
+Role behavior:
+
+* PUBLIC_USER can browse public pages, products, demo, support, QR scanner, social links, and legal pages.
+* REGISTERED_USER can manage profile, QR dashboard, orders, notifications, and QR products.
+* SECURITY_STAFF can create visitor logs, upload visitor photos, update entry/exit records, and view assigned logs.
+* ADMIN can manage users, products, orders, QR activation, visitor logs, coupons, banners, notifications, and reports.
+* SUPER_ADMIN can manage all admin users, system settings, and full platform configuration.
+
+## 7. Database Design
+
+Create PostgreSQL tables for the following entities.
+
+### 7.1 Users
+
+```text
+users
+- id
+- full_name
+- email
+- phone
+- password_hash
+- role
+- profile_image_path
+- status
+- is_phone_verified
+- is_email_verified
+- created_at
+- updated_at
+```
+
+### 7.2 OTP Verifications
+
+```text
+otp_verifications
+- id
+- phone_or_email
+- otp_code_hash
+- purpose
+- expires_at
+- is_used
+- created_at
+```
+
+### 7.3 Products
+
+```text
+products
+- id
+- name
+- slug
+- description
+- short_description
+- price
+- discount_price
+- category_id
+- image_path
+- stock_quantity
+- status
+- created_at
+- updated_at
+```
+
+### 7.4 Product Categories
+
+```text
+product_categories
+- id
+- name
+- slug
+- status
+- created_at
+- updated_at
+```
+
+### 7.5 Cart Items
+
+```text
+cart_items
+- id
+- user_id
+- product_id
+- quantity
+- created_at
+- updated_at
+```
+
+### 7.6 Orders
+
+```text
+orders
+- id
+- order_number
+- user_id
+- subtotal
+- discount_amount
+- delivery_charge
+- total_amount
+- payment_status
+- order_status
+- delivery_address
+- tracking_number
+- created_at
+- updated_at
+```
+
+### 7.7 Order Items
+
+```text
+order_items
+- id
+- order_id
+- product_id
+- product_name
+- unit_price
+- quantity
+- total_price
+- created_at
+```
+
+### 7.8 Payments
+
+```text
+payments
+- id
+- order_id
+- user_id
+- payment_gateway
+- transaction_id
+- amount
+- status
+- gateway_response_json
+- created_at
+- updated_at
+```
+
+### 7.9 QR Codes
+
+```text
+qr_codes
+- id
+- qr_serial
+- qr_type
+- assigned_user_id
+- linked_product_id
+- title
+- target_type
+- target_value
+- qr_image_path
+- activation_status
+- activated_at
+- created_by
+- created_at
+- updated_at
+```
+
+QR types may include:
+
+```text
+PHONE_CALL
+WHATSAPP
+EMERGENCY_CONTACT
+WEBSITE_LINK
+VEHICLE_OWNER_CONTACT
+LOST_FOUND
+HOUSE_EMERGENCY
+```
+
+### 7.10 QR Scan Logs
+
+```text
+qr_scan_logs
+- id
+- qr_code_id
+- scanned_by_user_id
+- scanned_at
+- ip_address
+- device_info
+- approximate_location
+- scan_source
+- created_at
+```
+
+### 7.11 User QR Profiles
+
+```text
+user_qr_profiles
+- id
+- user_id
+- qr_code_id
+- display_name
+- phone
+- emergency_contact
+- vehicle_registration_number
+- car_manufacturer
+- car_color
+- car_build_year
+- tax_status
+- service_due_info
+- extra_info_json
+- created_at
+- updated_at
+```
+
+### 7.12 Visitor Logs
+
+```text
+visitor_logs
+- id
+- visitor_name
+- visitor_age
+- visitor_address
+- visitor_phone
+- vehicle_registration_number
+- visitor_photo_path
+- vehicle_photo_path
+- destination_type
+- destination_details
+- visiting_person
+- time_in
+- time_out
+- entry_status
+- created_by_security_staff_id
+- notes
+- created_at
+- updated_at
+```
+
+### 7.13 Security Staff Profiles
+
+```text
+security_staff_profiles
+- id
+- user_id
+- guard_name
+- shift_name
+- assigned_location
+- status
+- created_at
+- updated_at
+```
+
+### 7.14 Notifications
+
+```text
+notifications
+- id
+- user_id
+- title
+- message
+- notification_type
+- is_read
+- related_entity_type
+- related_entity_id
+- created_at
+```
+
+### 7.15 Push Tokens
+
+```text
+push_tokens
+- id
+- user_id
+- fcm_token
+- device_type
+- device_info
+- is_active
+- created_at
+- updated_at
+```
+
+### 7.16 Coupons
+
+```text
+coupons
+- id
+- code
+- discount_type
+- discount_value
+- minimum_order_amount
+- max_discount_amount
+- start_date
+- end_date
+- usage_limit
+- used_count
+- status
+- created_at
+- updated_at
+```
+
+### 7.17 Banners
+
+```text
+banners
+- id
+- title
+- image_path
+- link_type
+- link_value
+- display_order
+- status
+- created_at
+- updated_at
+```
+
+### 7.18 Settings
+
+```text
+settings
+- id
+- key
+- value
+- value_type
+- description
+- updated_at
+```
+
+## 8. API Endpoint Plan
+
+Create REST API endpoints with `/api/v1` prefix.
+
+### 8.1 Auth APIs
+
+```text
+POST /api/v1/auth/register
+POST /api/v1/auth/login
+POST /api/v1/auth/send-otp
+POST /api/v1/auth/verify-otp
+POST /api/v1/auth/forgot-password
+POST /api/v1/auth/reset-password
+POST /api/v1/auth/logout
+GET  /api/v1/auth/me
+```
+
+### 8.2 User APIs
+
+```text
+GET    /api/v1/users/profile
+PUT    /api/v1/users/profile
+POST   /api/v1/users/profile-image
+PUT    /api/v1/users/change-phone
+PUT    /api/v1/users/change-password
+```
+
+### 8.3 Product APIs
+
+```text
+GET    /api/v1/products
+GET    /api/v1/products/{id}
+GET    /api/v1/product-categories
+```
+
+### 8.4 Cart APIs
+
+```text
+GET    /api/v1/cart
+POST   /api/v1/cart/items
+PUT    /api/v1/cart/items/{id}
+DELETE /api/v1/cart/items/{id}
+DELETE /api/v1/cart/clear
+```
+
+### 8.5 Order APIs
+
+```text
+POST /api/v1/orders
+GET  /api/v1/orders
+GET  /api/v1/orders/{id}
+GET  /api/v1/orders/{id}/tracking
+```
+
+### 8.6 Payment APIs
+
+```text
+POST /api/v1/payments/initiate
+POST /api/v1/payments/callback
+POST /api/v1/payments/ipn
+GET  /api/v1/payments/{id}
+```
+
+### 8.7 QR APIs
+
+```text
+POST /api/v1/qr/generate
+POST /api/v1/qr/activate
+GET  /api/v1/qr/my-codes
+GET  /api/v1/qr/{qr_serial}
+POST /api/v1/qr/{qr_serial}/scan
+GET  /api/v1/qr/{id}/analytics
+PUT  /api/v1/qr/{id}/profile
+```
+
+### 8.8 Visitor/Security APIs
+
+```text
+POST /api/v1/visitors
+GET  /api/v1/visitors
+GET  /api/v1/visitors/{id}
+PUT  /api/v1/visitors/{id}
+POST /api/v1/visitors/{id}/photo
+PUT  /api/v1/visitors/{id}/checkout
+GET  /api/v1/visitors/reports/monthly
+```
+
+### 8.9 Notification APIs
+
+```text
+GET  /api/v1/notifications
+PUT  /api/v1/notifications/{id}/read
+POST /api/v1/notifications/register-token
+POST /api/v1/notifications/unregister-token
+```
+
+### 8.10 Admin APIs
+
+```text
+GET    /api/v1/admin/dashboard
+GET    /api/v1/admin/users
+POST   /api/v1/admin/users
+PUT    /api/v1/admin/users/{id}
+DELETE /api/v1/admin/users/{id}
+
+GET    /api/v1/admin/products
+POST   /api/v1/admin/products
+PUT    /api/v1/admin/products/{id}
+DELETE /api/v1/admin/products/{id}
+
+GET    /api/v1/admin/orders
+PUT    /api/v1/admin/orders/{id}/status
+
+GET    /api/v1/admin/qr-codes
+POST   /api/v1/admin/qr-codes
+PUT    /api/v1/admin/qr-codes/{id}
+POST   /api/v1/admin/qr-codes/{id}/activate
+
+GET    /api/v1/admin/visitor-logs
+GET    /api/v1/admin/reports
+GET    /api/v1/admin/coupons
+POST   /api/v1/admin/coupons
+PUT    /api/v1/admin/coupons/{id}
+DELETE /api/v1/admin/coupons/{id}
+
+GET    /api/v1/admin/banners
+POST   /api/v1/admin/banners
+PUT    /api/v1/admin/banners/{id}
+DELETE /api/v1/admin/banners/{id}
+
+POST   /api/v1/admin/notifications/send
+```
+
+## 9. Flutter Mobile App Feature Plan
+
+Build the mobile app with clean feature-based structure.
+
+### 9.1 Public Area
+
+Screens:
+
+* Splash Screen
+* Onboarding / Intro Screen
+* Login Screen
+* Register Screen
+* Forgot Password Screen
+* Home Screen
+* Demo Video Screen
+* Product List Screen
+* Product Details Screen
+* Support Screen
+* WhatsApp/Social Participation Screen
+* QR Scanner Screen
+* Social Follow Screen
+* Cart Screen
+* Checkout Screen
+* Order Tracking Screen
+* Local Service Marketplace Screen
+* Legal Pages Screen
+
+### 9.2 Logged-in User Dashboard
+
+Screens:
+
+* Dashboard Home
+* My QR Codes
+* QR Analytics
+* QR Activation
+* Edit QR Profile
+* Profile Management
+* Emergency Contact Management
+* My Orders
+* Notifications
+* Car Information Screen
+
+### 9.3 Visitor/Security Module
+
+Screens:
+
+* Security Login
+* Visitor Entry Form
+* Visitor Photo Capture
+* Vehicle Photo Capture
+* Visitor List
+* Visitor Details
+* Checkout Visitor
+* Monthly Logs
+* Emergency Alert Screen
+
+## 10. Flutter Web Admin Feature Plan
+
+Build a responsive admin panel using Flutter Web.
+
+Admin screens:
+
+* Admin Login
+* Dashboard
+* User Management
+* Product Management
+* Category Management
+* Order Management
+* QR Code Management
+* QR Activation Management
+* Visitor Log Management
+* Security Staff Management
+* Notification Management
+* Coupon Management
+* Banner Management
+* Basic Analytics
+* Reports
+* Settings
+
+Admin UI requirements:
+
+* Use responsive layout for desktop and tablet.
+* Use table views with pagination.
+* Add search and filters.
+* Add create/edit/delete forms.
+* Add confirmation dialogs for destructive actions.
+* Show loading states and error messages.
+* Use role-based navigation.
+* Keep design clean and professional.
+
+## 11. File Upload and Storage Plan
+
+Use local file storage on the DigitalOcean Droplet.
+
+Recommended folder structure:
+
+```text
+/var/www/jogajog/uploads/
+├── profiles/
+├── products/
+├── qr/
+├── visitors/
+├── vehicles/
+├── banners/
+└── temp/
+```
+
+Backend rules:
+
+* Validate file extension.
+* Validate file size.
+* Rename files using UUID.
+* Never trust original file names.
+* Store file path in database.
+* Serve public files through Nginx or protected backend routes.
+* Add future migration path to S3-compatible storage if needed.
+
+## 12. Authentication and Security
+
+Implement:
+
+* JWT access token.
+* Refresh token if needed.
+* Password hashing with bcrypt.
+* OTP verification for phone/email.
+* Role-based authorization.
+* Admin-only routes.
+* Input validation.
+* File upload validation.
+* CORS configuration.
+* Rate limiting for OTP and login endpoints.
+* Audit-friendly timestamps.
+* Soft delete for sensitive records where needed.
+
+## 13. Payment Gateway Plan
+
+Add payment gateway integration as an adapter pattern.
+
+Create a payment service interface:
+
+```text
+PaymentGatewayInterface
+- initiate_payment(order)
+- verify_payment(transaction_id)
+- handle_callback(payload)
+- handle_ipn(payload)
+```
+
+Initial supported gateways:
+
+* SSLCommerz
+* bKash
+* Nagad
+
+For MVP, create placeholder gateway service and keep real integration configurable through environment variables.
+
+Payment states:
+
+```text
+PENDING
+INITIATED
+PAID
+FAILED
+CANCELLED
+REFUNDED
+```
+
+Order states:
+
+```text
+PENDING
+CONFIRMED
+PROCESSING
+SHIPPED
+DELIVERED
+CANCELLED
+```
+
+## 14. QR System Logic
+
+QR creation flow:
+
+1. Admin creates QR code.
+2. System generates unique QR serial.
+3. System creates QR target.
+4. QR remains inactive until activation.
+5. User activates QR using serial verification.
+6. QR is linked to user profile/product.
+7. Scan logs are recorded when QR is scanned.
+8. User can view scan count and analytics.
+
+QR scan flow:
+
+1. QR is scanned from app or phone camera.
+2. Backend receives QR serial.
+3. Backend validates active status.
+4. Backend records scan log.
+5. Backend returns safe target response.
+6. User/owner receives notification if enabled.
+
+## 15. Visitor/Security System Logic
+
+Visitor entry flow:
+
+1. Security staff logs in.
+2. Security staff opens visitor entry form.
+3. Staff enters visitor name, age, address, phone, vehicle registration, destination, and visiting person.
+4. Staff captures visitor photo and optional vehicle photo.
+5. System records time-in automatically.
+6. Admin can view visitor log in admin panel.
+7. Staff checks visitor out when visitor leaves.
+8. System records time-out automatically.
+9. Monthly logs and reports are available.
+
+Emergency alert flow:
+
+1. Security staff creates emergency alert.
+2. Admin receives notification.
+3. Alert is stored in notification/report log.
+4. Admin can review later.
+
+## 16. Background Processing
+
+For MVP, use simple background processing only.
+
+Use FastAPI Background Tasks for:
+
+* Sending push notifications.
+* Processing QR scan notification.
+* Sending order status notification.
+* Processing lightweight payment callback actions.
+
+Use Linux Cron Jobs for:
+
+* Cleaning expired OTPs.
+* Cleaning temporary upload files.
+* Running daily backup scripts.
+* Preparing monthly visitor summaries if needed.
+
+Do not add Redis, Celery, or RQ in MVP unless required later.
+
+## 17. Deployment Plan Without Docker
+
+Target server:
+
+* DigitalOcean Droplet
+* Ubuntu LTS
+* Nginx
+* PostgreSQL
+* Python virtual environment
+* Uvicorn/Gunicorn
+* systemd
+* Let’s Encrypt SSL
+
+Deployment steps:
+
+1. Create DigitalOcean Droplet.
+2. Point domain/subdomain to Droplet IP.
+3. Install Python, PostgreSQL, Nginx, Git, Certbot, and required system packages.
+4. Create Linux user for deployment.
+5. Clone repository.
+6. Set up Python virtual environment.
+7. Install backend dependencies from `requirements.txt`.
+8. Create PostgreSQL database and user.
+9. Configure `.env`.
+10. Run Alembic migrations.
+11. Set up systemd service for FastAPI backend.
+12. Build Flutter Web admin.
+13. Serve Flutter Web build through Nginx.
+14. Configure Nginx reverse proxy for API.
+15. Install Let’s Encrypt SSL certificate.
+16. Restart services.
+17. Verify API, admin panel, and mobile app connectivity.
+
+## 18. Environment Variables
+
+Create `.env.example` with:
+
+```text
+APP_NAME=Jogajog
+APP_ENV=development
+APP_DEBUG=true
+
+DATABASE_URL=postgresql://username:password@localhost:5432/jogajog_db
+
+JWT_SECRET_KEY=change_this_secret
+JWT_ALGORITHM=HS256
+JWT_ACCESS_TOKEN_EXPIRE_MINUTES=60
+
+UPLOAD_BASE_PATH=/var/www/jogajog/uploads
+PUBLIC_BASE_URL=https://example.com
+
+FCM_SERVER_KEY=
+FCM_PROJECT_ID=
+
+PAYMENT_GATEWAY_PROVIDER=
+SSLCOMMERZ_STORE_ID=
+SSLCOMMERZ_STORE_PASSWORD=
+BKASH_APP_KEY=
+BKASH_APP_SECRET=
+NAGAD_MERCHANT_ID=
+
+OTP_PROVIDER=
+SMS_API_KEY=
+SMS_SENDER_ID=
+
+CORS_ALLOWED_ORIGINS=https://admin.example.com,https://api.example.com
+```
+
+## 19. MVP Implementation Phases
+
+### Phase 1: Project Setup
+
+Tasks:
+
+* Create repository structure.
+* Set up FastAPI backend.
+* Set up PostgreSQL connection.
+* Set up Alembic migrations.
+* Set up base auth structure.
+* Set up Flutter mobile project.
+* Set up Flutter web admin project.
+* Create shared API client in Flutter.
+* Add environment configuration.
+
+Deliverable:
+
+* Running backend, mobile app, and admin app with basic health check.
+
+### Phase 2: Authentication and User Management
+
+Tasks:
+
+* Register/login APIs.
+* JWT authentication.
+* User profile APIs.
+* Role-based access control.
+* Admin login.
+* User management from admin panel.
+* OTP placeholder service.
+
+Deliverable:
+
+* Users and admins can log in and access role-based screens.
+
+### Phase 3: Product, Cart, and Order Module
+
+Tasks:
+
+* Product category CRUD.
+* Product CRUD.
+* Product listing in mobile app.
+* Cart APIs.
+* Checkout APIs.
+* Order creation.
+* Order management in admin panel.
+* Order tracking in mobile app.
+
+Deliverable:
+
+* User can browse products, add to cart, checkout, and track order.
+
+### Phase 4: QR Module
+
+Tasks:
+
+* Admin QR generation.
+* QR activation.
+* QR code assignment to users.
+* QR scanner flow in mobile app.
+* QR scan logging.
+* QR analytics for users.
+* QR management in admin panel.
+
+Deliverable:
+
+* QR codes can be generated, activated, scanned, tracked, and managed.
+
+### Phase 5: Visitor/Security Module
+
+Tasks:
+
+* Security staff role.
+* Visitor entry form.
+* Visitor photo upload.
+* Vehicle information.
+* Destination tracking.
+* Time-in/time-out.
+* Visitor list and reports.
+* Admin visitor log management.
+
+Deliverable:
+
+* Security staff can manage visitor entries and admin can review visitor logs.
+
+### Phase 6: Notifications, Coupons, Banners, and Reports
+
+Tasks:
+
+* FCM token registration.
+* Push notification service.
+* Coupon CRUD.
+* Banner CRUD.
+* Basic dashboard analytics.
+* Monthly visitor reports.
+* QR scan reports.
+* Order reports.
+
+Deliverable:
+
+* Admin can manage promotional and reporting features.
+
+### Phase 7: Deployment Preparation
+
+Tasks:
+
+* Prepare server scripts.
+* Create Nginx config.
+* Create systemd service file.
+* Create deployment README.
+* Configure production environment.
+* Build Flutter Web admin.
+* Final test on Droplet.
+
+Deliverable:
+
+* Application is ready for production deployment on DigitalOcean Droplet.
+
+## 20. Acceptance Criteria
+
+The MVP is accepted when:
+
+1. Mobile app runs on Android and iOS.
+2. Admin panel runs on Flutter Web.
+3. FastAPI backend is running on DigitalOcean Droplet.
+4. PostgreSQL database is installed and connected.
+5. User registration and login work.
+6. Admin login and role-based dashboard work.
+7. Product listing, cart, checkout, and order tracking work.
+8. QR code generation and activation work.
+9. QR scanning and scan analytics work.
+10. Visitor entry, photo capture, time-in/time-out, and visitor logs work.
+11. Admin can manage users, products, orders, QR codes, visitor logs, notifications, coupons, and banners.
+12. Push notification token registration works.
+13. Payment gateway integration structure is ready.
+14. Local file upload and storage work.
+15. Nginx, systemd, and SSL configuration are documented.
+16. The system works without Docker.
+17. The system does not require paid managed services for MVP software components.
+
+## 21. Coding Standards
+
+Follow these standards:
+
+* Keep backend modules separated by feature.
+* Use clear naming for routes, schemas, services, and repositories.
+* Avoid writing business logic directly inside route files.
+* Use service classes for business logic.
+* Use repository/helper functions for database access where useful.
+* Add validation to every request schema.
+* Add consistent error response format.
+* Add pagination to list endpoints.
+* Add docstrings for important functions.
+* Keep Flutter screens separated from API services.
+* Use reusable widgets in Flutter.
+* Use consistent API response models.
+* Avoid hardcoded URLs, tokens, and secrets.
+* Use `.env` for configuration.
+* Use migration files for database changes.
+* Keep README files updated.
+
+## 22. First Codex Task
+
+Start implementation with Phase 1.
+
+Create the monorepo structure:
+
+```text
+backend/
+mobile_app/
+admin_web/
+deployment/
+```
+
+Then implement:
+
+1. FastAPI backend with `/health` endpoint.
+2. PostgreSQL connection setup.
+3. SQLAlchemy/SQLModel base configuration.
+4. Alembic migration setup.
+5. `.env.example`.
+6. Basic auth module skeleton.
+7. Flutter mobile starter app with API config.
+8. Flutter web admin starter app with login page placeholder.
+9. README with local setup instructions.
+10. No Docker files.
+
+Do not implement all modules at once. Build the foundation first, then proceed module by module according to the implementation phases.

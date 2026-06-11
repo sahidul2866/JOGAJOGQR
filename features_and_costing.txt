@@ -1,0 +1,422 @@
+Jogajog Mobile Application – Complete Feature Requirements
+Important Costing Clauses
+The current active development estimate is BDT 6,50,000 and covers the agreed active scope: Section 1, Section 2, Section 3, and Section 6. Section 7 is included as part of the overall technical and design implementation and is not budgeted separately.
+Any third-party/service-provider cost is not included in this development estimate and shall be borne by the client based on actual provider charges/invoices.
+Third-party costs may include payment gateway setup fees, transaction charges, SMS/OTP charges, calling/call-routing/IVR/call-center charges, WhatsApp Business/API charges, BRTA or external data access charges, domain/hosting/cloud server fees, app store developer fees, SSL/certificates, taxes/VAT, NFC cards, QR stickers/printing, restaurant printers, and any hardware or subscription cost.
+The developer will integrate supported third-party services within the agreed scope, but approval, merchant onboarding, account creation, recurring subscription fees, usage bills, and compliance documents will remain the client's responsibility.
+Any feature outside the active scope will be handled as future development and will require separate confirmation, timeline, and budget approval.
+Estimated Project Timeline
+Total Estimated Timeline: 15-20 weeks from requirement freeze, UI/content approval, and availability of required third-party service access.
+Week 1: Requirement finalization, UI/UX planning, technical architecture, and project setup.
+Weeks 2-3: Section 1 development - public area, product pages, support links, online shop, cart/checkout, QR scanner/generator basics.
+Weeks 4-5: Section 2 development - user dashboard, QR analytics, profile management, QR activation, notifications, and car information flow.
+Weeks 5-6: Section 6 development - admin panel for users, products, orders, QR activation, notifications, basic analytics/reports, coupons, and banners.
+Week 7: Integration, payment/notification setup, and Section 7 technical/design implementation included within the active scope.
+Week 8-9: Section 4.
+Weeks 10-18: Testing, bug fixing, deployment support, handover, and final adjustment based on client feedback.
+Timeline Clause: The timeline may vary based on client feedback time, payment gateway approval, third-party API access, content delivery, hardware/service dependencies, and any new change requests.
+
+
+1. General Public Area (Accessible Without Login)
+Estimated Cost for Section 1: BDT 2,70,000
+This section is available for anyone who downloads the app.
+a) User Authentication
+Login option
+Sign up / registration option
+Forgot password option
+Social login option (Google / Apple / Facebook)
+b) Demo & Introduction
+“Watch Demo” section
+Embedded YouTube video or external YouTube link
+Introduction to how the system works
+c) Product Information / Sales Page
+eTag or product sales page
+Product descriptions
+Feature comparison
+Pricing information
+Promotional banners
+d) Support Page
+Direct call button
+When pressed, it should open the phone dial pad outside the app
+WhatsApp support button
+When pressed, it should open the customer’s WhatsApp app directly
+User can chat with Jogajog official WhatsApp support
+Email support option
+FAQ section
+e) WhatsApp & Social Sharing Participation Page
+Users can participate in promotions or referral campaigns.
+Features:
+Instructions on how to share the app/product
+“Participate” button
+Opens user’s WhatsApp directly
+User can share in WhatsApp groups
+Users can take screenshots and submit them to Jogajog official WhatsApp
+Similar participation options for:
+Facebook
+TikTok
+Influencers / content creators
+f) Online Shop / Store
+Product listing page
+Product categories
+Product images and prices
+Add to cart
+Buy now option
+Secure checkout system
+Coupon / discount support
+g) QR Scanner
+Built-in camera QR scanner
+Scan QR codes directly from the app
+Fast scanning support
+h) Social Media Follow Section
+Buttons or banners linking to:
+Facebook
+X (Twitter)
+TikTok
+Instagram
+YouTube
+When users click, it should open the respective app or page and allow users to follow Jogajog officially.
+i) Shopping Cart & Checkout
+View cart items
+Quantity update
+Remove item
+Checkout page
+Delivery address input
+Payment integration
+j) Order Tracking
+Track order status
+Processing / shipped / delivered updates
+Delivery timeline
+Tracking number support
+k) Local Service Marketplace
+A local service provider directory inside the app/web platform.
+Examples:
+Mehndi artist
+Photographer
+Electrician
+Cleaner
+Car wash
+Delivery service
+Features:
+Search by category
+Contact button
+WhatsApp button
+Ratings and reviews
+l) Legal & Information Pages
+Terms and Conditions
+Privacy Policy
+Refund Policy
+About Us
+Contact Information
+m) QR Code Generator
+Only admin can generate QR codes for:
+Phone call
+WhatsApp message
+Emergency contact
+Website link
+Vehicle owner contact
+Lost & found contact
+House emergency contact
+Options:
+Custom label
+QR preview
+Download / print QR code
+ 
+2. User Dashboard Login Area
+Estimated Cost for Section 2: BDT 1,40,000
+(For Car QR, House Ring QR, Lost & Found QR users)
+a) Access to General Features
+Estimated Cost: Included in Section 1
+All previous (No-1) features remain accessible after login.
+b) QR Scan Analytics
+Show how many times each QR code was scanned
+Date and time of scans
+Basic location analytics (optional)
+c) Multi-QR Dashboard
+If users own multiple QR products:
+Car QR
+House Ring QR
+Lost & Found QR
+Each should display separately with:
+Total scans
+Active status
+QR preview
+d) Profile & Information Management
+Users can:
+Edit personal details
+Update phone number
+Change emergency contact
+Add/remove information
+Upload profile picture
+e) QR Activation System
+QR codes must be activated before use
+Prevent unauthorized QR usage
+QR serial verification system
+f) Notification System
+Push notifications
+QR scanned alerts
+Order updates
+Security alerts
+g) Car Information
+User can enter registration number and search any car details from BRTA website and display in the app
+Car manufacture 
+Car colour
+Car build year
+Tax paid or not
+Car service when due
+ 
+3. Restaurant Login System
+Future Scope: Not included in the current BDT 6,50,000 active estimate.
+Indicative Future Development Estimate: BDT 1,20,000 - 2,50,000 depending on restaurant workflow, order complexity, and printer/payment integration needs.
+A dedicated restaurant ordering management system.
+a) Table QR System
+Each table has a unique QR code
+Customers scan QR to view menu
+b) Table Order Management
+Orders linked automatically to table number
+Restaurant staff can identify which table placed the order
+c) Kitchen & Reception Printing
+Orders print automatically
+Kitchen printer support
+Reception/cashier printer support
+Duplicate printing option
+d) Payment System
+Options:
+Pay online directly
+Pay at reception/cashier
+Cash payment option
+Card payment integration
+e) Standardized Menu Design
+Same menu format/template for all restaurants
+Easy menu editing system
+Product images
+Item availability status
+f) Restaurant Dashboard
+Order history
+Daily sales reports
+Popular items
+Staff management
+ 
+4. Security / Visitor Management Login
+Estimated Cost for Section 4: BDT 60,000
+Active Scope Note: This section is included in the current active development scope at a reduced budget as a token of gratitude and goodwill. The estimated cost for this section is BDT 60,000.
+
+A security management system for apartments, offices, or buildings.
+a) Visitor Photo Capture
+Take picture of visitor or vehicle
+Camera integration
+b) Visitor Information
+Fields:
+Name
+Age
+Address
+Phone number
+Vehicle registration number
+c) Entry & Exit Tracking
+Time in
+Time out
+Automatic timestamp
+d) Destination Tracking
+Which apartment
+Which office
+Which employee/person they are visiting
+e) Monthly Logs & Reports
+Visitor history
+Search records
+Monthly charts and analytics
+f) Security Staff Information
+Security guard name
+Shift details
+Login tracking
+g) Emergency Alerts
+Emergency notification system
+Suspicious visitor alerts
+ 
+5. NFC Digital Business Card System
+Future Scope: Not included in the current BDT 6,50,000 active estimate.
+Indicative Future Development Estimate: BDT 90,000 - 1,80,000 depending on NFC card profile design, analytics, sharing methods, and wallet integration requirements.
+Create a digital NFC business card platform inside the app.
+Main Features
+Save digital business card inside the app
+Share contact instantly
+Modern professional profile design
+Wallet Integration
+Save to Apple Wallet
+Save to Google Wallet
+Sharing Methods
+Users can share via:
+NFC tap
+QR code
+Direct link
+Nearby sharing
+Email signature
+Rich Profile Information
+Users can display:
+Name
+Company
+Position
+Phone number
+Email
+Website
+Social media links
+Portfolio
+Business location
+Additional Features
+Profile analytics
+Track card views
+Track contact saves
+Multiple card designs/themes
+Dark mode support
+ 
+6. Admin Panel (Recommended)
+Estimated Cost for Section 6: BDT 1,80,000
+Active Scope Note: Admin Panel is included in the current BDT 6,50,000 estimate. The active admin panel will cover user management, product management, order management, QR activation management, push notification management, basic analytics/reports, coupon management, and banner advertisement management. Restaurant management and security logs will become active only when Sections 3 are developed in future phases.
+A web-based admin control panel for managing the entire platform.
+Total Section 6 Estimate: BDT 1,80,000
+User management
+Product management
+Order management
+QR activation management
+Restaurant management
+Security logs
+Push notification management
+Analytics dashboard
+Revenue reports
+Coupon management
+Banner advertisement management
+ 
+7. Technical & Design Requirements
+No Separate Budget for Section 7: Included within the active development estimate for Sections 1, 2, and 6.
+Mobile Platform
+Estimated Cost: Included in active development cost; no separate standalone budget.
+Android app
+iOS app
+Recommended Technologies
+Estimated Cost: Included in active development cost; no separate standalone budget.
+Flutter or React Native for mobile app
+Node.js / Laravel backend
+Firebase notifications
+Cloud database support
+Design Requirements
+Estimated Cost: Included in active development cost; no separate standalone budget.
+Modern UI/UX
+Fast loading speed
+Multi-language support
+Dark mode
+Responsive design
+Secure login system
+Security
+Estimated Cost: Included in active development cost; no separate standalone budget.
+Encrypted data
+OTP verification
+Secure payment gateway
+GDPR/privacy compliance
+ 
+8. Future Expansion Features (Optional)
+Future Scope: Optional expansion features are not included in the current active estimate.
+Indicative Future Development Estimate: Variable; approximately BDT 50,000 - 3,00,000+ per feature depending on complexity, API dependency, AI/video/GPS requirements, and scalability needs.
+AI chatbot support
+Voice assistant
+Subscription plans
+Advertisement system
+Franchise management
+GPS live tracking
+Smart NFC products
+API integration
+White-label system
+App to App Video call
+In app chat system
+Costing Summary
+Current Active Estimate: Section 1 + Section 2 + Section 6 + Section 4. Section 7 is included in the technical/design implementation and is not budgeted separately. Sections 3, 5, and 8 are Future Scope. Total Active Estimate: BDT 6,50,000.
+Section
+Feature Area
+Status
+Estimated Cost
+1
+General Public Area (Accessible Without Login)
+Active
+BDT 2,70,000
+2
+User Dashboard Login Area
+Active
+BDT 1,40,000
+3
+Restaurant Login System
+Future Scope
+Not Included
+4
+Security / Visitor Management Login
+Active
+BDT 60,000
+5
+NFC Digital Business Card System
+Future Scope
+Not Included
+6
+Admin Panel (Recommended)
+Active
+BDT 1,80,000
+7
+Technical & Design Requirements
+Included
+Included in active development cost
+8
+Future Expansion Features (Optional)
+Future Scope
+Not Included
+
+
+Total Active Estimated Development Cost
+
+
+BDT 6,50,000
+
+Note: This is a lean Bangladesh MVP estimate. The active admin panel is included in the current scope. Restaurant system, visitor management, NFC card platform, and optional expansion features should be budgeted separately in later phases.
+Future Development Estimate (Not Included in Current BDT 6,50,000)
+The following estimates are indicative only. Future development costs may increase or decrease based on final scope, screen count, API availability, third-party provider fees, hardware/printer requirements, security requirements, design changes, number of revisions, testing depth, and deployment/support expectations.
+Section
+Future Feature Area
+Indicative Future Estimate
+Variation Clause
+3
+Restaurant Login System
+BDT 1,20,000 - 2,50,000
+May vary based on table QR flow, kitchen/reception printer integration, menu design, payment options, staff roles, and reporting depth.
+4
+Security / Visitor Management Login
+BDT 1,00,000 - 2,00,000
+May vary based on visitor photo capture, log/report complexity, search filters, guard shift tracking, and emergency alert requirements.
+5
+NFC Digital Business Card System
+BDT 90,000 - 1,80,000
+May vary based on NFC profile design, analytics, sharing options, Apple/Google Wallet support, templates, and card production requirements.
+8
+Optional Future Expansion Features
+BDT 50,000 - 3,00,000+ per feature
+May vary widely based on AI chatbot, video call, GPS tracking, subscription, franchise, white-label, API, or in-app chat complexity.
+
+Future Development Clause: The above future estimates are not fixed quotations. Final cost and timeline will be confirmed only after detailed requirement finalization, technical feasibility review, UI/UX confirmation, third-party integration confirmation, and client approval.
+Timeline Summary
+Phase
+Main Work
+Estimated Timeline
+Phase 1
+Requirement finalization, UI/UX planning, architecture, and setup
+Week 1
+Phase 2
+Section 1: public app area, shop/cart/checkout, support, QR scanner/generator basics
+Weeks 2-3
+Phase 3
+Section 2: user dashboard, QR analytics, profile, activation, notification, car information flow
+Weeks 4-5
+Phase 4
+Section 6: admin panel for users, products, orders, QR activation, notifications, basic analytics, coupons/banners
+Weeks 5-6
+Phase 5
+Integration, payment/notification setup, and Section 7 technical/design requirements included in implementation
+Week 7
+Phase 6
+Testing, bug fixing, deployment support, handover, and feedback-based adjustment
+Weeks 10-20
+
+Timeline Variation Clause: The above timeline is an estimate only and may vary depending on final requirement confirmation, client feedback time, payment gateway/third-party approval, API availability, content delivery, testing results, and any additional change requests.
+
