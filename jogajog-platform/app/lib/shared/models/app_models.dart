@@ -14,44 +14,66 @@ extension UserRoleLabel on UserRole {
 }
 
 class Product {
-  const Product(this.name, this.price, this.discountPrice, this.category);
+  const Product(
+      this.name, this.price, this.discountPrice, this.category, this.status,
+      [this.id = 0]);
+  final int id;
   final String name;
   final int price;
   final int? discountPrice;
   final String category;
+  final String status;
 }
 
 class QRProfile {
-  const QRProfile(this.title, this.serial, this.type, this.isActive, this.scans);
+  const QRProfile(this.title, this.serial, this.type, this.isActive, this.scans,
+      this.lastScan,
+      [this.id = 0]);
+  final int id;
   final String title;
   final String serial;
   final String type;
   final bool isActive;
   final int scans;
+  final String lastScan;
 }
 
 class VisitorLog {
-  const VisitorLog(this.name, this.phone, this.destination, this.status);
+  const VisitorLog(
+    this.name,
+    this.phone,
+    this.destination,
+    this.status,
+    this.timeIn,
+    this.timeOut,
+    this.vehicle,
+    this.host, [
+    this.id = 0,
+  ]);
+  final int id;
   final String name;
   final String phone;
   final String destination;
   final String status;
+  final String timeIn;
+  final String timeOut;
+  final String vehicle;
+  final String host;
 }
 
-class MockData {
-  static const products = [
-    Product('Car QR eTag', 1200, 999, 'Vehicle'),
-    Product('House Ring QR', 1500, null, 'Home'),
-    Product('Lost & Found QR Sticker', 350, 299, 'Safety'),
-  ];
+class LocalService {
+  const LocalService(this.name, this.category, this.rating);
+  final String name;
+  final String category;
+  final double rating;
+}
 
-  static const qrs = [
-    QRProfile('My Car QR', 'JQ-CAR-00091', 'Vehicle owner contact', true, 128),
-    QRProfile('House Emergency QR', 'JQ-HOME-00412', 'Emergency contact', false, 0),
-  ];
-
-  static const visitors = [
-    VisitorLog('Rahim Uddin', '+8801710000000', 'Flat A-5', 'Inside'),
-    VisitorLog('Mita Akter', '+8801810000000', 'Office 301', 'Checked out'),
-  ];
+class NotificationItem {
+  const NotificationItem(this.title, this.message, this.time, this.isRead,
+      [this.id = 0]);
+  final int id;
+  final String title;
+  final String message;
+  final String time;
+  final bool isRead;
 }

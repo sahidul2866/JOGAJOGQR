@@ -7,7 +7,7 @@ void main() {
     await tester.pumpWidget(const JogajogApp());
 
     expect(find.text('Jogajog'), findsOneWidget);
-    expect(find.text('Continue public'), findsOneWidget);
+    expect(find.text('Get started'), findsOneWidget);
     expect(find.text('Login / choose role'), findsOneWidget);
   });
 }

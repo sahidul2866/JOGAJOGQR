@@ -26,3 +26,17 @@ flutter run -d chrome
 ```
 
 Current implementation is UI skeleton and mock data only. Backend API integration, real authentication, database persistence, payment gateway integration, push notifications, and camera integrations are future steps.
+
+## UI Theme
+
+The app uses a Bangladesh flag-inspired brand system:
+
+- Primary green: `#006A4E`
+- Dark green: `#004D39`
+- Red accent: `#F42A41`
+- Soft green and neutral backgrounds for readable production screens
+- Red is reserved for small accents, alerts, and important states
+
+Theme, typography, spacing, radii, inputs, buttons, cards, badges, and table styling are centralized under `lib/core/theme/`.
+
+Mock data is separated under `lib/shared/mock/` so the next phase can replace it with API-backed repositories without rewriting UI widgets.

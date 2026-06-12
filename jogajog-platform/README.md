@@ -26,6 +26,34 @@ For browser preview:
 flutter run -d chrome
 ```
 
+## One Command Dev Run
+
+```sh
+cd jogajog-platform
+./dev.sh
+```
+
+This stops any existing FastAPI listener on the backend port, stops any existing `flutter run`, installs backend requirements if needed, creates the default local PostgreSQL role/database, runs Alembic migrations, seeds local development data, starts FastAPI, and launches the Flutter app on Chrome.
+
+Seeded local users:
+
+```text
+Super admin: superadmin@jogajog.local / secret123
+Admin:       admin@jogajog.local / secret123
+Admin 2:     ops.admin@jogajog.local / secret123
+User:        rahim@jogajog.local / secret123
+User 2:      mita@jogajog.local / secret123
+Security:    guard@jogajog.local / secret123
+Security 2:  guard.babu@jogajog.local / secret123
+Pending examples: sabbir@jogajog.local and guard.salma@jogajog.local
+```
+
+Seeded QR activation serial:
+
+```text
+JQ-NEW-00001
+```
+
 ## Backend
 
 ```sh
@@ -44,15 +72,17 @@ Open `http://127.0.0.1:8000/docs` for API docs.
 Implemented now:
 
 - Single Flutter app structure
-- Role-based placeholder navigation
+- Backend-connected role-based navigation
+- Bangladesh-inspired green/red production UI foundation
 - Public, user dashboard, QR, shop, cart, order, support, legal, security, and admin UI skeletons
-- FastAPI module scaffold and health endpoint
+- Responsive admin-style layout inside the same app
+- Centralized reusable widgets, status states, and mock data
+- FastAPI backend with local PostgreSQL, Alembic migrations, JWT auth, RBAC dependencies, and MVP APIs
+- Idempotent backend seed data for super admin, admins, security staff, users, products, carts, orders, QR, visitors, notifications, coupons, banners, and settings
 
 Not implemented yet:
 
-- Real database models and migrations
-- Real JWT login and OTP
-- API integration from Flutter
+- OTP
 - Payment gateway logic
 - Push notification integration
 - Camera/QR scanner native integration
